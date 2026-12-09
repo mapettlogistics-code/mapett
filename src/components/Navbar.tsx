@@ -40,11 +40,7 @@ const searchableContent = [
   { id: "insurance", title: "Insurance Policies", description: "Comprehensive cargo and liability coverage", category: "Services", path: "/insurance" },
   { id: "marine-insurance", title: "Marine Cargo Insurance", description: "Ocean freight shipment protection", category: "Insurance", path: "/marine-cargo-insurance" },
   { id: "air-insurance", title: "Air Cargo Insurance", description: "Air freight shipment protection", category: "Insurance", path: "/air-cargo-insurance" },
-  { id: "inland-insurance", title: "Inland Transit Insurance", description: "Road and rail transport coverage", category: "Insurance", path: "/inland-transit-insurance" },
-  { id: "liability-insurance", title: "Freight Forwarder Liability", description: "Professional liability coverage", category: "Insurance", path: "/freight-forwarder-liability" },
-  { id: "wiba", title: "WIBA & Employees Liability", description: "Workplace injury benefit coverage", category: "Insurance", path: "/wiba-employees-coverage" },
   { id: "life-insurance", title: "Life Insurance", description: "Personal and group life coverage", category: "Insurance", path: "/life-insurance" },
-  { id: "warehouse-insurance", title: "Warehouse Insurance", description: "Storage facility and inventory protection", category: "Insurance", path: "/warehouse-insurance" },
   { id: "about", title: "About Us", description: "Learn more about Mapett Logistics & Travel", category: "Company", path: "/about" },
   { id: "track", title: "Track Shipment", description: "Track your cargo and shipments", category: "Tools", path: "/track" },
   { id: "contact", title: "Contact Us", description: "Get in touch with our team", category: "Company", path: "/#contact" },
@@ -134,16 +130,13 @@ const Navbar = () => {
     { label: "Visa Processing", href: "/visa-processing" },
     { label: "Tour & Safaris", href: "/tours-safaris" },
     { label: "Travel Insurance", href: "/travel-insurance" },
+    { label: "Travel Essentials", href: "https://mapettstore.com/product-category/travel-essentials/", external: true },
   ];
 
   const insurance = [
     "Marine Cargo Insurance",
     "Air Cargo Insurance",
-    "Inland Transit Insurance",
-    "Freight Forwarder Liability",
-    "WIBA & Employees Liability",
     "Life Insurance",
-    "Warehouse Insurance",
   ];
 
   const autoshop = autostoreMenuItems;
@@ -389,9 +382,15 @@ const Navbar = () => {
                         className="absolute top-full left-0 mt-2 w-64 bg-card rounded-xl shadow-card-hover border border-border overflow-hidden"
                       >
                         {ecommerce.map((item) => (
-                          <Link key={item.label} to={item.href} onClick={() => setActiveDropdown(null)} className="block px-4 py-3 text-sm hover:bg-secondary transition-colors">
-                            {item.label}
-                          </Link>
+                          item.external ? (
+                            <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" onClick={() => setActiveDropdown(null)} className="block px-4 py-3 text-sm hover:bg-secondary transition-colors">
+                              {item.label}
+                            </a>
+                          ) : (
+                            <Link key={item.label} to={item.href} onClick={() => setActiveDropdown(null)} className="block px-4 py-3 text-sm hover:bg-secondary transition-colors">
+                              {item.label}
+                            </Link>
+                          )
                         ))}
                       </motion.div>
                     )}
@@ -402,7 +401,7 @@ const Navbar = () => {
 
             {/* CTA Buttons */}
             <div className="hidden lg:flex items-center gap-3">
-              <a href="https://mapettstore.com" target="_blank" rel="noopener noreferrer">
+              <a href="https://mapettstore.com/" target="_blank" rel="noopener noreferrer">
                 <Button variant="outline" className="border-primary text-primary">
                   <ShoppingBag className="mr-2 h-4 w-4" />
                   Visit Marketplace
@@ -477,7 +476,7 @@ const Navbar = () => {
                   </a>
                 </div>
                 <div className="pt-4 space-y-2">
-                  <a href="https://mapett.com" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)}>
+                  <a href="https://mapettstore.com/" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)}>
                     <Button variant="outline" className="w-full border-primary text-primary">
                       Visit Marketplace
                     </Button>

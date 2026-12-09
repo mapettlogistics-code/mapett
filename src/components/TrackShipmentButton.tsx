@@ -4,7 +4,7 @@ import { ShoppingBag } from "lucide-react";
 const TrackShipmentButton = () => {
   return (
     <motion.a
-      href="https://mapett.com"
+      href="https://mapettstore.com/"
       target="_blank"
       rel="noopener noreferrer"
       whileHover={{ scale: 1.05 }}

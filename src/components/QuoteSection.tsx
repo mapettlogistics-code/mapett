@@ -757,11 +757,7 @@ travelDetails: {
           <option value="">Select an insurance type</option>
           <option>Marine Cargo Insurance</option>
           <option>Air Cargo Insurance</option>
-          <option>Inland Transit Insurance</option>
-          <option>Freight Forwarder Liability</option>
-          <option>Warehouse Insurance</option>
           <option>Life Insurance</option>
-          <option>WIBA & Employees Coverage</option>
         </select>
       </div>
 

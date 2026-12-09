@@ -68,11 +68,7 @@ const Footer = () => {
   const insurance = [
     "Marine Cargo Insurance",
     "Air Cargo Insurance",
-    "Inland Transit Insurance",
-    "Freight Forwarder Liability",
-    "WIBA & Employees Liability",
     "Life Insurance",
-    "Warehouse Insurance",
   ];
 
   const autoshop = autostoreMenuItems;

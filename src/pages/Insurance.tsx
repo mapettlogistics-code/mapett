@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Building2, Car, Package, Plane, Shield, Ship, Truck, Users } from "lucide-react";
+import { ArrowRight, Plane, Ship, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -8,12 +8,7 @@ import { getServicePageLink } from "@/data/serviceRoutes";
 
 import insuranceMarineImg from "@/assets/insurance-marine.jpg";
 import insuranceAirImg from "@/assets/insurance-air.jpg";
-import insuranceInlandImg from "@/assets/insurance-inland.jpg";
-import insuranceFreightImg from "@/assets/insurance-freight.jpg";
-import insuranceMotorImg from "@/assets/insurance-motor.jpg";
-import insuranceWarehouseImg from "@/assets/insurance-warehouse.jpg";
 import insuranceLifeImg from "@/assets/insurance-life.jpg";
-import insuranceAccidentImg from "@/assets/insurance-accident.jpg";
 
 const insuranceOptions = [
   {
@@ -31,39 +26,11 @@ const insuranceOptions = [
     image: insuranceAirImg,
   },
   {
-    icon: Truck,
-    title: "Inland Transit Insurance",
-    description: "Protection for goods transported by road or rail within the country.",
-    features: ["Road Accidents", "Theft Protection", "Natural Disasters"],
-    image: insuranceInlandImg,
-  },
-  {
-    icon: Package,
-    title: "Freight Forwarder Liability",
-    description: "Coverage for freight forwarders against claims from cargo owners.",
-    features: ["Errors & Omissions", "Vicarious Liability", "Professional Indemnity"],
-    image: insuranceFreightImg,
-  },
-  {
-    icon: Building2,
-    title: "Warehouse Insurance",
-    description: "Coverage for goods stored in warehouses against various risks.",
-    features: ["Stock Coverage", "Equipment Protection", "Water Damage"],
-    image: insuranceWarehouseImg,
-  },
-  {
     icon: Users,
     title: "Life Insurance",
     description: "Life insurance coverage for employees and their dependents.",
     features: ["Death Benefit", "Disability Cover", "Critical Illness"],
     image: insuranceLifeImg,
-  },
-  {
-    icon: Shield,
-    title: "WIBA & Employees Liability",
-    description: "Work Injury Benefits Act coverage and employer liability protection for workplace injuries and occupational diseases.",
-    features: ["Work Injury Benefits", "Employer Liability", "Compensation Cover"],
-    image: insuranceAccidentImg,
   },
 ];
 
@@ -86,11 +53,11 @@ const Insurance = () => {
               Comprehensive Insurance Policies
             </h2>
             <p className="text-muted-foreground text-lg">
-              Protect your cargo, assets, and business with our wide range of insurance products tailored for the logistics industry.
+              Protect your shipments and family with cargo and life insurance options tailored to your needs.
             </p>
           </motion.div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {insuranceOptions.map((item, index) => {
               const Icon = item.icon;
 

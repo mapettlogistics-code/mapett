@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  Shield, Ship, Car, Briefcase, 
-  Users, Plane, Building2, Package, Truck, ArrowRight, 
+import {
+  Ship, Users, Plane, ArrowRight,
   CheckCircle2, X, Calculator
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,13 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 // Import insurance images
 import insuranceMarineImg from "@/assets/insurance-marine.jpg";
 import insuranceAirImg from "@/assets/insurance-air.jpg";
-import insuranceInlandImg from "@/assets/insurance-inland.jpg";
-import insuranceFreightImg from "@/assets/insurance-freight.jpg";
-import insuranceMotorImg from "@/assets/insurance-motor.jpg";
-import insuranceWarehouseImg from "@/assets/insurance-warehouse.jpg";
-import insuranceBusinessImg from "@/assets/insurance-business.jpg";
 import insuranceLifeImg from "@/assets/insurance-life.jpg";
-import insuranceAccidentImg from "@/assets/insurance-accident.jpg";
 
 const insuranceTypes = [
   {
@@ -38,44 +31,12 @@ const insuranceTypes = [
     image: insuranceAirImg,
   },
   {
-    icon: Truck,
-    title: "Inland Transit Insurance",
-    description: "Protection for goods transported by road or rail within the country.",
-    coverage: ["Road Accidents", "Theft Protection", "Fire Damage", "Natural Disasters"],
-    baseRate: 0.10,
-    image: insuranceInlandImg,
-  },
-  {
-    icon: Package,
-    title: "Freight Forwarder Liability",
-    description: "Coverage for freight forwarders against claims from cargo owners.",
-    coverage: ["Errors & Omissions", "Vicarious Liability", "Customs Bonds", "Professional Indemnity"],
-    baseRate: 0.20,
-    image: insuranceFreightImg,
-  },
-  {
-    icon: Building2,
-    title: "Warehouse Insurance",
-    description: "Coverage for goods stored in warehouses against various risks.",
-    coverage: ["Stock Coverage", "Equipment Protection", "Theft & Burglary", "Water Damage"],
-    baseRate: 0.07,
-    image: insuranceWarehouseImg,
-  },
-  {
     icon: Users,
     title: "Life Insurance",
     description: "Life insurance coverage for employees and their dependents.",
     coverage: ["Death Benefit", "Disability Cover", "Critical Illness", "Funeral Expenses"],
     baseRate: 0.02,
     image: insuranceLifeImg,
-  },
-  {
-    icon: Shield,
-    title: "WIBA & Employees Liability",
-    description: "Work Injury Benefits Act coverage and employer liability protection for workplace injuries and occupational diseases.",
-    coverage: ["Work Injury Benefits", "Employer Liability", "Occupational Diseases", "Compensation Cover"],
-    baseRate: 0.03,
-    image: insuranceAccidentImg,
   },
 ];
 
@@ -579,12 +540,12 @@ const Insurance = () => {
             Comprehensive Insurance Solutions
           </h2>
           <p className="text-muted-foreground text-lg">
-            Protect your cargo, assets, and business with our wide range of insurance products tailored for the logistics industry.
+            Protect your shipments and family with cargo and life insurance options tailored to your needs.
           </p>
         </motion.div>
 
         {/* Insurance Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
           {insuranceTypes.map((insurance, index) => (
             <InsuranceCard 
               key={insurance.title} 
