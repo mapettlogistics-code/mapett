@@ -486,13 +486,6 @@ export const marineCargoInsuranceContent: ServicePageContent = {
     { step: "03", title: "Policy Issuance", description: "Payment is collected and marine cargo certificate is issued immediately." },
     { step: "04", title: "Claims Handling", description: "In case of loss or damage, submit documentation and we handle the claim process." },
   ],
-  relatedServices: [
-    { icon: Plane, label: "Air Cargo Insurance" },
-    { icon: Truck, label: "Inland Transit Insurance" },
-    { icon: Shield, label: "Comprehensive Insurance" },
-  ],
-  relatedDescription: "Pair marine cargo insurance with other coverage types for complete logistics protection.",
-  ctaLabel: "Get Marine Cargo Quote",
 };
 
 export const airCargoInsuranceContent: ServicePageContent = {

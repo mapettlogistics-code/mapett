@@ -1,4 +1,5 @@
 import ServicePageLayout from "@/components/ServicePageLayout";
+import MarineCargoApiWorkflow from "@/components/MarineCargoApiWorkflow";
 import { marineCargoInsuranceContent } from "@/data/servicePages";
 
 // const MarineCargoInsurance = () => <ServicePageLayout content={marineCargoInsuranceContent} />;
@@ -26,7 +27,11 @@ const MarineCargoInsuranceSchema = () => (
 const MarineCargoInsurance = () => (
   <>
     <MarineCargoInsuranceSchema />
-    <ServicePageLayout content={marineCargoInsuranceContent} />
+    <ServicePageLayout
+      content={marineCargoInsuranceContent}
+      afterHero={<MarineCargoApiWorkflow />}
+      showRelatedServices={false}
+    />
   </>
 );
 

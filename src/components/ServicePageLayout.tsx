@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle, Package, LucideIcon } from "lucide-react";
@@ -36,16 +37,18 @@ export interface ServicePageContent {
   highlightsTitle: string;
   highlights: string[];
   processSteps: ServiceProcessStep[];
-  relatedServices: { icon: LucideIcon; label: string }[];
-  relatedDescription: string;
-  ctaLabel: string;
+  relatedServices?: { icon: LucideIcon; label: string }[];
+  relatedDescription?: string;
+  ctaLabel?: string;
 }
 
 interface ServicePageLayoutProps {
   content: ServicePageContent;
+  afterHero?: ReactNode;
+  showRelatedServices?: boolean;
 }
 
-const ServicePageLayout = ({ content }: ServicePageLayoutProps) => {
+const ServicePageLayout = ({ content, afterHero, showRelatedServices = true }: ServicePageLayoutProps) => {
   const Icon = content.icon;
   const isInsurancePage =
     content.badge.toLowerCase().includes("insurance") ||
@@ -126,6 +129,8 @@ const ServicePageLayout = ({ content }: ServicePageLayoutProps) => {
             </motion.div>
           </div>
         </section>
+
+        {afterHero}
 
         <section className="py-16 md:py-20">
           <div className="container max-w-4xl">
@@ -238,31 +243,36 @@ const ServicePageLayout = ({ content }: ServicePageLayoutProps) => {
           </div>
         </section>
 
-        <section className="py-16 md:py-20">
-          <div className="container max-w-4xl text-center">
-            <div className="flex flex-wrap justify-center gap-4 mb-8">
-              {content.relatedServices.map(({ icon: RelatedIcon, label }) => (
-                <Link
-                  key={label}
-                  to={getServicePageLink(label)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground text-sm hover:bg-primary/10 hover:text-primary transition-colors"
-                >
-                  <RelatedIcon className="h-4 w-4 text-primary" />
-                  {label}
-                </Link>
-              ))}
-            </div>
-            <p className="text-muted-foreground mb-6">{content.relatedDescription}</p>
-            <ContactDialog
-              trigger={
-                <Button className="hero-gradient text-primary-foreground shadow-glow hover:opacity-90">
-                  {content.ctaLabel}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              }
-            />
-          </div>
-        </section>
+        {showRelatedServices &&
+          content.relatedServices &&
+          content.relatedDescription &&
+          content.ctaLabel && (
+            <section className="py-16 md:py-20">
+              <div className="container max-w-4xl text-center">
+                <div className="flex flex-wrap justify-center gap-4 mb-8">
+                  {content.relatedServices.map(({ icon: RelatedIcon, label }) => (
+                    <Link
+                      key={label}
+                      to={getServicePageLink(label)}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-secondary-foreground text-sm hover:bg-primary/10 hover:text-primary transition-colors"
+                    >
+                      <RelatedIcon className="h-4 w-4 text-primary" />
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+                <p className="text-muted-foreground mb-6">{content.relatedDescription}</p>
+                <ContactDialog
+                  trigger={
+                    <Button className="hero-gradient text-primary-foreground shadow-glow hover:opacity-90">
+                      {content.ctaLabel}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
+                  }
+                />
+              </div>
+            </section>
+          )}
       </main>
 
       <Footer />

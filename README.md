@@ -54,4 +54,15 @@ This project is built with:
 - shadcn-ui
 - Tailwind CSS
 
+## Geminia Marine Insurance
+
+The marine insurance workflow uses the `geminia-marine` Supabase Edge Function. Configure the Geminia API user as Supabase secrets (never as frontend `VITE_` variables), then deploy the function:
+
+```sh
+supabase secrets set GEMINIA_API_USERNAME="your-api-user" GEMINIA_API_PASSWORD="your-api-password"
+supabase functions deploy geminia-marine
+```
+
+The function uses Geminia's test environment (`https://apitest.geminia.co.ke`) by default. To use another HTTPS environment, set `GEMINIA_BASE_URL` as a Supabase secret. Configure valid Geminia credentials before using the marine insurance page.
+
 
