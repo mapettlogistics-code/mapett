@@ -215,17 +215,10 @@ const Contact = () => {
                       <option>Safety Shoes</option>
                     </optgroup>
                     <optgroup label="Seals & Tags">
-                    <option>Container & Cargo Seals</option>
                     <option>Bolt Security Seals</option>
                     <option>Cable Security Seals</option>
-                    <option>Plastic Security Seals</option>
                     <option>Metal Security Seals</option>
-                    <option>Strap Security Seals</option>
-                    <option>Metre Security Seals</option>
-                    <option>Padlock Security Seals</option>
-                    <option>Clip Security Seals</option>
-                    <option>Tamper-Evident Papers</option>
-                    <option>Tamper-Evident Tapes</option>
+                    <option>Plastic Security Seals</option>
                   </optgroup>
                   </select>
                 </div>

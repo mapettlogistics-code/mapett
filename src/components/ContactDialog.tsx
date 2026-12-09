@@ -464,17 +464,10 @@ const ContactDialog = ({ trigger }: { trigger: React.ReactNode }) => {
               <option>Safety Shoes</option>
             </optgroup>
             <optgroup label="Seals & Tags">
-              <option>Container & Cargo Seals</option>
               <option>Bolt Security Seals</option>
               <option>Cable Security Seals</option>
-              <option>Plastic Security Seals</option>
               <option>Metal Security Seals</option>
-              <option>Strap Security Seals</option>
-              <option>Metre Security Seals</option>
-              <option>Padlock Security Seals</option>
-              <option>Clip Security Seals</option>
-              <option>Tamper-Evident Papers</option>
-              <option>Tamper-Evident Tapes</option>
+              <option>Plastic Security Seals</option>
             </optgroup>
           </select>
           <textarea name="message" value={form.message} onChange={handleChange} rows={3} placeholder="Tell us about your needs... *" required className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none" />
